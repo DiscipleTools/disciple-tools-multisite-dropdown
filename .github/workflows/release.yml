@@ -23,7 +23,7 @@ jobs:
       - name: Build project
         run: |
           mkdir disciple-tools-multisite-dropdown
-          cp -r disciple-tools-multisite-dropdown.php includes version-control.json LICENSE SECURITY.md disciple-tools-multisite-dropdown/
+          cp -r disciple-tools-multisite-dropdown.php version-control.json LICENSE SECURITY.md disciple-tools-multisite-dropdown/
           zip -r disciple-tools-multisite-dropdown.zip disciple-tools-multisite-dropdown
       - name: Create Release
         id: create_release
