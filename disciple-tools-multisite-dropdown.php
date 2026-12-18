@@ -90,7 +90,14 @@ class DT_Multisite_Dropdown {
     }
 
     public function network_sites() {
-        $user_sites = get_blogs_of_user( get_current_user_id() );
+        global $wpdb;
+        $user_id = get_current_user_id();
+        $user_sites = get_blogs_of_user( $user_id );
+
+        // Leave out sites where the user's roles were removed but an empty capabilities row remains.
+        $user_sites = array_filter( $user_sites, function ( $site ) use ( $user_id, $wpdb ) {
+            return ! empty( get_user_meta( $user_id, $wpdb->get_blog_prefix( $site->userblog_id ) . 'capabilities', true ) );
+        } );
 
         /**
          * Filter to modify default links or add additional links
